@@ -60,7 +60,7 @@ function rollDie() { return Math.floor(Math.random() * 6) + 1; }
 function publicState(room) {
   return {
     code: room.code, round: room.round, rounds: ROUNDS, state: room.state, stake: room.stake,
-    players: room.players.map(p => ({ id: p.id, name: p.name, score: p.score, hasRolled: !!p.roll }))
+    players: room.players.map(p => ({ id: p.id, name: p.name, score: p.score, hasRolled: !!p.roll, roll: p.roll }))
   };
 }
 function broadcast(room) { io.to(room.code).emit("room:update", publicState(room)); }

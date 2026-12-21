@@ -1,20 +1,10 @@
 "use strict";
 
-// ---------- Setup ----------
+// ---------- Solo: Free Roll ----------
 const STORAGE_KEY = "diceSimulatorData";
 const MAX_HISTORY = 50;
 const DICE = 2; // always two dice
 const FACE_SYMBOLS = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-
-// Which of the 9 grid cells hold a pip for each face (1–9, left→right, top→bottom)
-const PIP_LAYOUT = {
-  1: [5],
-  2: [1, 9],
-  3: [1, 5, 9],
-  4: [1, 3, 7, 9],
-  5: [1, 3, 5, 7, 9],
-  6: [1, 3, 4, 6, 7, 9]
-};
 
 const diceArea = document.getElementById("diceArea");
 const totalEl = document.getElementById("total");
@@ -23,14 +13,12 @@ const resetBtn = document.getElementById("resetBtn");
 const historyList = document.getElementById("historyList");
 const emptyMsg = document.getElementById("emptyMsg");
 
-// App state, loaded from Local Storage
 let state = loadState();
 
 // ---------- Local Storage ----------
 function defaultState() {
   return { history: [], faceCounts: [0, 0, 0, 0, 0, 0], dieTotal: 0, dieRolls: 0 };
 }
-
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -40,66 +28,29 @@ function loadState() {
   } catch (e) { /* storage blocked or corrupt – start fresh */ }
   return defaultState();
 }
-
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 // ---------- Dice logic ----------
-function randomFace() {
-  return Math.floor(Math.random() * 6) + 1;
-}
-
-function createDie(value) {
-  const die = document.createElement("div");
-  die.className = "die";
-  die.setAttribute("role", "img");
-  die.setAttribute("aria-label", "Die showing " + value);
-  for (let cell = 1; cell <= 9; cell++) {
-    if (PIP_LAYOUT[value].includes(cell)) {
-      const pip = document.createElement("span");
-      pip.className = "pip";
-      pip.style.gridArea = Math.ceil(cell / 3) + " / " + (((cell - 1) % 3) + 1);
-      die.appendChild(pip);
-    }
-  }
-  return die;
-}
-
-function showDice(values, animate) {
-  diceArea.innerHTML = "";
-  values.forEach(v => {
-    const die = createDie(v);
-    if (animate) die.classList.add("rolling");
-    diceArea.appendChild(die);
-  });
-}
+function randomFace() { return Math.floor(Math.random() * 6) + 1; }
 
 function rollDice() {
   rollBtn.disabled = true;
-  if (navigator.vibrate) navigator.vibrate(40); // small buzz on phones that support it
-  const n = DICE;
-
-  // Quick flicker of random faces for a "rolling" feel, then the final result
-  let ticks = 0;
-  const flicker = setInterval(() => {
-    showDice(Array.from({ length: n }, randomFace), true);
-    if (++ticks >= 5) {
-      clearInterval(flicker);
-      finishRoll(n);
-    }
-  }, 100);
+  if (navigator.vibrate) navigator.vibrate(40);
+  const values = Array.from({ length: DICE }, randomFace);
+  renderDice(diceArea, values, true);
+  totalEl.textContent = "…";
+  setTimeout(() => finishRoll(values), 950);
 }
 
-function finishRoll(n) {
-  const values = Array.from({ length: n }, randomFace);
+function finishRoll(values) {
   const total = values.reduce((a, b) => a + b, 0);
-  showDice(values, false);
   totalEl.textContent = total;
 
   values.forEach(v => state.faceCounts[v - 1]++);
   state.dieTotal += total;
-  state.dieRolls += n;
+  state.dieRolls += values.length;
   state.history.unshift({ values, total, time: new Date().toLocaleTimeString() });
   state.history = state.history.slice(0, MAX_HISTORY);
   saveState();
@@ -148,7 +99,7 @@ function resetAll() {
   state = defaultState();
   saveState();
   totalEl.textContent = "–";
-  showDice(Array.from({ length: DICE }, () => 1), false);
+  renderDice(diceArea, [0, 0], false);
   renderHistory();
   renderStats();
 }
@@ -157,7 +108,8 @@ function resetAll() {
 rollBtn.addEventListener("click", rollDice);
 resetBtn.addEventListener("click", resetAll);
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && document.body.dataset.mode !== "online" && !rollBtn.disabled && e.target.tagName !== "INPUT") {
+  const b = document.body.dataset;
+  if (e.code === "Space" && b.mode !== "online" && b.sub !== "challenge" && !rollBtn.disabled && e.target.tagName !== "INPUT") {
     e.preventDefault();
     rollDice();
   }
@@ -166,10 +118,10 @@ document.addEventListener("keydown", e => {
 // ---------- Start ----------
 if (state.history.length) {
   const last = state.history[0];
-  showDice(last.values, false);
+  renderDice(diceArea, last.values.slice(0, 2), false);
   totalEl.textContent = last.total;
 } else {
-  showDice(Array.from({ length: DICE }, () => 1), false);
+  renderDice(diceArea, [0, 0], false);
 }
 renderHistory();
 renderStats();

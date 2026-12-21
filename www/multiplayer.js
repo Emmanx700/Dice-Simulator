@@ -119,7 +119,6 @@
     if (busy) return;
     $("olRoll").disabled = true;
     if (navigator.vibrate) navigator.vibrate(40);
-    drawUnknown($("olMeDice"), true);
     socket.emit("roll");
   };
   $("olRematch").onclick = () => { socket.emit("rematch"); $("olRematch").disabled = true; setStatus("Waiting for your opponent…", ""); };
@@ -130,28 +129,25 @@
   function me() { return room.players.find(p => p.id === socket.id); }
   function opp() { return room.players.find(p => p.id !== socket.id); }
 
-  function drawUnknown(el, shake) {
-    el.innerHTML = "";
-    for (let i = 0; i < 2; i++) {
-      const d = document.createElement("div");
-      d.className = "die unknown" + (shake ? " rolling" : "");
-      d.textContent = "?";
-      el.appendChild(d);
-    }
+  // Draw one player's dice. Blank dice until they roll; real 3D dice (visible to both) once rolled.
+  let drawn = { me: "", opp: "" };
+  function drawSide(side, roll) {
+    const key = roll ? roll.dice.join(",") : "blank";
+    if (drawn[side] === key) return;
+    drawn[side] = key;
+    const el = $(side === "me" ? "olMeDice" : "olOppDice");
+    renderDice(el, roll ? roll.dice : [0, 0], !!roll);
+    $(side === "me" ? "olMeTotal" : "olOppTotal").textContent = roll ? "Total " + roll.total : "";
   }
-  function drawDice(el, values) {
-    el.innerHTML = "";
-    values.forEach(v => { const d = createDie(v); d.classList.add("rolling"); el.appendChild(d); });
-  }
+  function resetDraw() { drawn = { me: "", opp: "" }; }
   function setStatus(t, cls) { const s = $("olStatus"); s.textContent = t; s.className = "status " + (cls || ""); }
 
   function startUI() {
     show("game");
     $("olRematch").hidden = true; $("olRematch").disabled = false;
     $("olRoll").hidden = false;
-    $("olMeTotal").textContent = ""; $("olOppTotal").textContent = "";
     $("olPot").textContent = room.stake > 0 ? "Bet: 🪙 " + room.stake + " each · Winner takes 🪙 " + room.stake * 2 : "Friendly match (no bet)";
-    drawUnknown($("olMeDice")); drawUnknown($("olOppDice"));
+    resetDraw();
     refresh();
   }
 
@@ -163,6 +159,8 @@
     $("olMeScore").textContent = me().score;
     $("olOppScore").textContent = opp().score;
     $("olRound").textContent = "Round " + room.round + " / " + room.rounds;
+    drawSide("me", me().roll);
+    drawSide("opp", opp().roll);
     if (over) return;
     if (me().hasRolled) { setStatus("Waiting for " + opp().name + " to roll…", ""); $("olRoll").disabled = true; }
     else { setStatus(opp().hasRolled ? opp().name + " has rolled. Your turn!" : "Your turn: roll!", ""); $("olRoll").disabled = false; }
@@ -171,11 +169,8 @@
   function onResult(r) {
     busy = true;
     room = r.state;
-    const mine = r.rolls[socket.id], theirs = r.rolls[opp().id];
-    drawDice($("olMeDice"), mine.dice);
-    drawDice($("olOppDice"), theirs.dice);
-    $("olMeTotal").textContent = "Total " + mine.total;
-    $("olOppTotal").textContent = "Total " + theirs.total;
+    drawSide("me", r.rolls[socket.id]);
+    drawSide("opp", r.rolls[opp().id]);
     $("olMeScore").textContent = me().score;
     $("olOppScore").textContent = opp().score;
     if (r.winnerId === socket.id) setStatus("You win this round! 🎉", "win");
@@ -193,8 +188,7 @@
         else if (r.finalWinnerId) setStatus(opp().name + " won the match." + (st ? " −" + st + " 🪙" : ""), "lose");
         else setStatus("The match is a draw!" + (st ? " Bet returned." : ""), "");
       } else {
-        $("olMeTotal").textContent = ""; $("olOppTotal").textContent = "";
-        drawUnknown($("olMeDice")); drawUnknown($("olOppDice"));
+        resetDraw();
         refresh();
       }
     }, 2500);

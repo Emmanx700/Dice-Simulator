@@ -19,6 +19,11 @@
   </nav>
 
   <main id="soloView">
+    <div class="subtabs">
+      <button id="subFree" class="subtab active">Free Roll</button>
+      <button id="subChallenge" class="subtab">🎯 Target Challenge</button>
+    </div>
+    <div id="freeView" class="stack">
     <section class="panel controls" aria-label="Controls">
       <div class="dice-count"><strong>🎲🎲 Rolling 2 dice</strong></div>
       <div class="buttons">
@@ -49,9 +54,44 @@
       <ol id="historyList"></ol>
       <p id="emptyMsg" class="empty">No rolls yet. Give the dice a throw!</p>
     </section>
+    </div>
+
+    <div id="challengeView" class="stack" hidden>
+      <section class="panel" id="chSetup">
+        <h2>🎯 Target Challenge</h2>
+        <p class="muted">Pick a target score and how many rolls you get. Each roll adds its total to your score. Reach the target before you run out of rolls!</p>
+        <label class="field">Target points
+          <input type="number" id="chTarget" min="2" max="1000" value="50" inputmode="numeric">
+        </label>
+        <label class="field">Number of rolls
+          <input type="number" id="chRolls" min="1" max="100" value="8" inputmode="numeric">
+        </label>
+        <p id="chDifficulty" class="difficulty"></p>
+        <p class="bonus-note">⭐ <strong>Bonus chance:</strong> if your <em>last</em> roll is a double 6, you earn <strong>2 extra rolls</strong>!</p>
+        <button id="chStart" class="primary wide">Start Challenge</button>
+        <p id="chRecord" class="muted center"></p>
+      </section>
+
+      <section class="panel" id="chPlay" hidden>
+        <div class="ch-header">
+          <div><small>Score</small><b id="chScore">0</b> <span class="muted">/ <span id="chTargetShow"></span></span></div>
+          <div><small>Rolls left</small><b id="chLeft">0</b></div>
+        </div>
+        <div class="progress"><div id="chBar"></div></div>
+        <div id="chDice" class="dice-area"></div>
+        <p id="chMsg" class="status"></p>
+        <div class="buttons center-buttons">
+          <button id="chRoll" class="primary">Roll Dice</button>
+          <button id="chQuit" class="secondary">Give up</button>
+          <button id="chAgain" class="primary" hidden>Try Again</button>
+          <button id="chChange" class="secondary" hidden>Change Settings</button>
+        </div>
+        <ol id="chLog" class="ch-log"></ol>
+      </section>
+    </div>
   </main>
 
-    <main id="onlineView" hidden>
+  <main id="onlineView" hidden>
     <div class="wallet"><span>🪙 <b id="olCoins">–</b> coins</span><small id="olConn"></small></div>
 
     <section class="panel" id="olLobby">
@@ -112,7 +152,9 @@
   <footer>Mini Project #78 · HTML, CSS &amp; JavaScript</footer>
   <script src="config.js"></script>
   <script src="lib/socket.io.min.js"></script>
+  <script src="dice3d.js"></script>
   <script src="script.js"></script>
+  <script src="challenge.js"></script>
   <script src="multiplayer.js"></script>
 </body>
 </html>

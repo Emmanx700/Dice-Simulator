@@ -15,7 +15,13 @@ Open http://localhost:3000 in TWO different browsers (or one normal + one privat
 each browser counts as one player. Both: tap Online 2-Player, pick the same bet, tap Quick Match.
 Or: player 1 taps Create a Room, player 2 types the 4-letter code and taps Join.
 
-### Game rules
+### Solo modes
+- **Free Roll:** roll 2 dice, see history and statistics.
+- **Target Challenge:** pick a target score and a number of rolls. Each roll adds its total to your score.
+  Reach the target in time and you win; run out of rolls and you fail. BUT if your last roll is a
+  double six you get 2 bonus rolls. (Your wins and fails are saved on the device.)
+
+### Online game rules
 - Everyone starts with 1000 coins. Bets: Just for fun, 10, 50, 100, 250 or 500 coins.
 - Both players pay the bet when the match starts. A match is 5 rounds, 2 dice each.
 - Higher total wins the round. Most rounds wins the match and takes the whole pot (2x the bet).
@@ -31,7 +37,9 @@ Or: player 1 taps Create a Room, player 2 types the 4-letter code and taps Join.
 Phones can't reach `localhost`, so host the `server/` folder for free:
 1. Put this project on GitHub.
 2. On render.com: New -> Web Service -> pick your repo.
-   Root Directory: `server`   Build Command: `npm install`   Start Command: `npm start`
+   Root Directory: (leave EMPTY)   Build Command: `cd server && npm install`   Start Command: `cd server && npm start`
+   (Leaving the root empty lets the server also serve the website from `www/`, so the game is playable
+   at your Render link in any phone browser, including iPhone.)
 3. Render gives you a link like https://my-dice-server.onrender.com
 4. Open `www/config.js` and set:  window.DICE_SERVER_URL = "https://my-dice-server.onrender.com";
 5. Run `npx cap sync` again and rebuild the app.
