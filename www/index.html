@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b1f3a">
+  <title>Digital Dice Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎲 Digital Dice Simulator</h1>
+    <p>Roll two dice. Click <strong>Roll</strong> or press the spacebar.</p>
+  </header>
+
+  <nav class="tabs">
+    <button id="tabSolo" class="tab active">Solo</button>
+    <button id="tabOnline" class="tab">Online 2-Player</button>
+  </nav>
+
+  <main id="soloView">
+    <section class="panel controls" aria-label="Controls">
+      <div class="dice-count"><strong>🎲🎲 Rolling 2 dice</strong></div>
+      <div class="buttons">
+        <button id="rollBtn" class="primary">Roll Dice</button>
+        <button id="resetBtn" class="secondary">Reset History</button>
+      </div>
+    </section>
+
+    <section class="panel stage" aria-live="polite">
+      <div id="diceArea" class="dice-area"></div>
+      <p class="total">Total: <span id="total">–</span></p>
+    </section>
+
+    <section class="panel stats">
+      <h2>Statistics</h2>
+      <div class="stat-row">
+        <div><span id="statRolls">0</span><small>Rolls</small></div>
+        <div><span id="statAvg">0</span><small>Average per die</small></div>
+        <div><span id="statHigh">0</span><small>Highest total</small></div>
+        <div><span id="statLow">0</span><small>Lowest total</small></div>
+      </div>
+      <h3>How often each face has appeared</h3>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="panel history">
+      <h2>Roll History</h2>
+      <ol id="historyList"></ol>
+      <p id="emptyMsg" class="empty">No rolls yet. Give the dice a throw!</p>
+    </section>
+  </main>
+
+    <main id="onlineView" hidden>
+    <div class="wallet"><span>🪙 <b id="olCoins">–</b> coins</span><small id="olConn"></small></div>
+
+    <section class="panel" id="olLobby">
+      <h2>Play online</h2>
+      <label class="field">Your name
+        <input id="olName" maxlength="12" placeholder="Player" autocomplete="off">
+      </label>
+      <p class="label">Bet per player</p>
+      <div id="olStakes" class="chips"></div>
+      <button id="olQuick" class="primary wide">⚡ Quick Match (random player)</button>
+      <p class="or">— or play with a friend —</p>
+      <button id="olCreate" class="secondary wide">Create a Room</button>
+      <div class="join-row">
+        <input id="olCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
+        <button id="olJoin" class="secondary">Join</button>
+      </div>
+      <p class="muted center">Joining a friend's room uses the bet they chose.</p>
+      <p id="olMsg" class="ol-msg"></p>
+      <button id="olRefill" class="primary wide" hidden>🪙 Get free coins</button>
+    </section>
+
+    <section class="panel center" id="olSearch" hidden>
+      <h2>Finding an opponent…</h2>
+      <div class="spinner"></div>
+      <p id="olSearchNote" class="muted"></p>
+      <button id="olSearchCancel" class="secondary">Cancel</button>
+    </section>
+
+    <section class="panel center" id="olWait" hidden>
+      <h2>Room created!</h2>
+      <p>Tell your friend to join with this code:</p>
+      <div id="olRoomCode" class="room-code">----</div>
+      <p id="olWaitBet" class="pot"></p>
+      <p class="muted">Waiting for your friend to join…</p>
+      <button id="olCancel" class="secondary">Cancel</button>
+    </section>
+
+    <section class="panel" id="olGame" hidden>
+      <p class="pot" id="olPot"></p>
+      <div class="scoreboard">
+        <div class="score-box"><small id="olMeName">You</small><b id="olMeScore">0</b></div>
+        <div class="round" id="olRound">Round 1 / 5</div>
+        <div class="score-box"><small id="olOppName">Opponent</small><b id="olOppScore">0</b></div>
+      </div>
+      <div class="ol-dice">
+        <div><small class="who">You</small><div id="olMeDice" class="dice-area"></div><p class="mini-total" id="olMeTotal"></p></div>
+        <div><small class="who" id="olOppLabel">Opponent</small><div id="olOppDice" class="dice-area"></div><p class="mini-total" id="olOppTotal"></p></div>
+      </div>
+      <p id="olStatus" class="status">Your turn: roll!</p>
+      <div class="buttons center-buttons">
+        <button id="olRoll" class="primary">Roll Dice</button>
+        <button id="olRematch" class="primary" hidden>Play Again</button>
+        <button id="olLeave" class="secondary">Leave</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Mini Project #78 · HTML, CSS &amp; JavaScript</footer>
+  <script src="config.js"></script>
+  <script src="lib/socket.io.min.js"></script>
+  <script src="script.js"></script>
+  <script src="multiplayer.js"></script>
+</body>
+</html>
