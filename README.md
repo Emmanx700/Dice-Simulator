@@ -15,13 +15,6 @@ Open http://localhost:3000 in TWO different browsers (or one normal + one privat
 each browser counts as one player. Both: tap Online 2-Player, pick the same bet, tap Quick Match.
 Or: player 1 taps Create a Room, player 2 types the 4-letter code and taps Join.
 
-### Dice Lab (Phase 1 of the advanced upgrade, see ROADMAP.md)
-- Real 3D dice: D4, D6, D8, D10, D12, D20. Roll 1, 2, 3, 5, 10 or a custom number (up to 30).
-- Modifiers (+/-), exploding dice, advantage / disadvantage (D20), critical hit / fail (natural 20 / 1).
-- Weighted dice for experiments, clearly marked in red as NOT fair.
-- Sound with mute + volume (generated in the browser, works offline). Light and dark theme.
-- Automated tests: `npm test` (dice rules, fairness of every die, exploding, advantage, crits, weights).
-
 ### Solo modes
 - **Free Roll:** roll 2 dice, see history and statistics.
 - **Target Challenge:** pick a target score and a number of rolls. Each roll adds its total to your score.
@@ -85,6 +78,6 @@ Edit files in `www/`, then run `npx cap sync` and rebuild.
 ## Store checklist
 - Unique appId, app name, version number
 - Screenshots (phone), short + long description
-- Privacy policy (app stores out of the box: this app collects no data, stores only on-device)
+- Privacy policy (app stores out of the box: solo play stores data on-device; online mode sends a player name and random ID to the server, which saves the ID with a coin balance)
 - Apple note: Apple can reject apps that are just a website in a wrapper. This one runs fully
   offline with its own logic, but adding native touches (haptics, shake-to-roll) helps.

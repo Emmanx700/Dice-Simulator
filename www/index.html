@@ -10,85 +10,47 @@
 <body>
   <header>
     <h1>🎲 Digital Dice Simulator</h1>
-    <p>Dice Lab, solo challenges and online battles.</p>
-    <button id="themeBtn" class="icon-btn" aria-label="Switch between light and dark theme" title="Light / dark theme">🌙</button>
+    <p>Roll D4 to D20 in the Dice Lab. Click <strong>Roll</strong> or press the spacebar.</p>
   </header>
 
-  <nav class="tabs" aria-label="Sections">
-    <button class="tab active" data-view="lab">🎲 Dice Lab</button>
-    <button class="tab" data-view="solo">Solo</button>
-    <button class="tab" data-view="online">Online 2-Player</button>
+  <nav class="tabs">
+    <button id="tabLab" class="tab" data-view="lab">Dice Lab</button>
+    <button id="tabSolo" class="tab" data-view="solo">Solo</button>
+    <button id="tabOnline" class="tab" data-view="online">Online 2-Player</button>
+    <button id="themeBtn" class="tab" aria-label="Switch light or dark theme">🌙</button>
   </nav>
 
-  <main id="labView" class="lab">
+  <main id="labView" hidden>
     <section class="panel">
-      <div class="tray-wrap">
-        <canvas id="trayCanvas" aria-label="3D dice tray"></canvas>
-        <div id="weightedBadge" class="badge-warn" hidden>⚠ WEIGHTED DICE · NOT FAIR</div>
-        <div id="critBanner" class="crit-banner" hidden></div>
-        <div id="trayFallback" class="tray-fallback" hidden>3D graphics are not available on this device. Rolls still work, and results appear below.</div>
-      </div>
-      <div class="roll-bar">
-        <div id="labNotation" class="notation">1d20</div>
-        <button id="labRoll" class="primary roll-btn">🎲 Roll</button>
-      </div>
-      <div id="labResult" class="result"><p class="muted">Pick your dice below, then roll. (Space bar works too.)</p></div>
-      <div id="labLive" class="sr-only" aria-live="polite"></div>
+      <p class="label">Die type</p><div id="typeChips" class="chips" role="group" aria-label="Die type"></div>
+      <p class="label">Number of dice</p><div id="qtyChips" class="chips" role="group" aria-label="Number of dice"></div>
+      <label class="field">Custom quantity <input type="number" id="qtyCustom" min="1" max="50"></label>
+      <p class="label">Roll mode</p><div id="modeChips" class="chips" role="group" aria-label="Roll mode"></div>
+      <p id="modeHint" class="muted"></p>
+      <div class="row">Modifier <button id="modMinus" class="chip" aria-label="Lower modifier">−</button><input type="number" id="modInput" aria-label="Modifier"><button id="modPlus" class="chip" aria-label="Raise modifier">+</button></div>
+      <label id="explodeLabel" class="row"><input type="checkbox" id="explodeBox"> Exploding dice</label>
+      <label class="row"><input type="checkbox" id="weightedBox"> Weighted dice (experiments only)</label>
+      <div id="weightsBox" hidden><div id="weightRows"></div><p id="wWarn" role="alert"></p><button id="wReset" class="chip">Make fair</button> <button id="wLoaded" class="chip">Load highest face</button></div>
+      <div class="row"><button id="muteBtn" class="chip" aria-label="Mute sound">🔊</button><input type="range" id="volRange" min="0" max="100" aria-label="Volume"><span id="volText"></span></div>
     </section>
-
-    <section class="panel">
-      <h2>Dice</h2>
-      <h3>Type</h3>
-      <div id="typeChips" class="chip-row" role="group" aria-label="Die type"></div>
-      <h3>Quantity</h3>
-      <div class="chip-row" role="group" aria-label="Number of dice">
-        <span id="qtyChips" class="chip-row"></span>
-        <label class="sr-only" for="qtyCustom">Custom quantity</label>
-        <input id="qtyCustom" class="num-input" type="number" min="1" max="30" placeholder="Custom" inputmode="numeric">
-      </div>
-      <p class="hint">Up to 30 dice at once.</p>
-      <h3>Modifier</h3>
-      <div class="stepper">
-        <button id="modMinus" class="chip" aria-label="Subtract 1">−</button>
-        <input id="modInput" class="num-input" type="number" min="-999" max="999" value="0" inputmode="numeric" aria-label="Modifier">
-        <button id="modPlus" class="chip" aria-label="Add 1">+</button>
-        <span class="hint">added to the final total</span>
-      </div>
-      <h3>Roll mode (D20)</h3>
-      <div id="modeChips" class="chip-row" role="group" aria-label="Roll mode"></div>
-      <p id="modeHint" class="hint"></p>
-      <div class="toggle-row">
-        <label class="toggle" id="explodeLabel"><input type="checkbox" id="explodeBox"> 💥 Exploding dice</label>
-        <label class="toggle"><input type="checkbox" id="weightedBox"> ⚖ Weighted dice</label>
-      </div>
-      <p class="hint">Exploding: when a die shows its highest number, roll another one (up to 10 times per die).</p>
-      <div id="weightsBox" class="weights" hidden>
-        <p class="warn">⚠ WEIGHTED DICE: these are loaded on purpose for experiments. Results are NOT fair.</p>
-        <div id="weightRows"></div>
-        <div class="chip-row"><button id="wReset" class="chip">Reset to fair</button><button id="wLoaded" class="chip">Load the highest face (×5)</button></div>
-        <p id="wWarn" class="ol-msg"></p>
-      </div>
+    <section class="panel center">
+      <p><b id="labNotation"></b> <span id="weightedBadge" hidden>⚠ Not a fair roll</span></p>
+      <div class="tray"><canvas id="trayCanvas"></canvas></div>
+      <p id="trayFallback" class="muted" hidden>3D isn’t available on this device. Results still appear below.</p>
+      <p id="critBanner" hidden></p>
+      <div id="labResult"></div>
+      <p id="labLive" class="sr-only" aria-live="polite"></p>
+      <button id="labRoll" class="primary wide">Roll</button>
     </section>
-
-    <section class="panel">
-      <h2>Sound</h2>
-      <div class="sound-row">
-        <button id="muteBtn" class="chip" aria-pressed="false" aria-label="Mute sound">🔊</button>
-        <label for="volRange" class="sr-only">Volume</label>
-        <input id="volRange" type="range" min="0" max="100" value="70">
-        <span id="volText" class="muted">70%</span>
-      </div>
-    </section>
-
     <section class="panel">
       <h2>Lab history</h2>
-      <ul id="labHistory" class="lab-history"></ul>
-      <p id="labEmpty" class="empty">No rolls yet.</p>
-      <button id="labClear" class="secondary" style="margin-top:10px">Clear history</button>
+      <ol id="labHistory"></ol>
+      <p id="labEmpty" class="empty">No rolls yet. Press Roll.</p>
+      <button id="labClear" class="secondary">Clear history</button>
     </section>
   </main>
 
-  <main id="soloView" hidden>
+  <main id="soloView">
     <div class="subtabs">
       <button id="subFree" class="subtab active">Free Roll</button>
       <button id="subChallenge" class="subtab">🎯 Target Challenge</button>
@@ -222,14 +184,14 @@
   <footer>Mini Project #78 · HTML, CSS &amp; JavaScript</footer>
   <script src="config.js"></script>
   <script src="lib/socket.io.min.js"></script>
+  <script src="lib/three.min.js"></script>
+  <script src="js/dicemath.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/engine.js"></script>
   <script src="dice3d.js"></script>
   <script src="script.js"></script>
   <script src="challenge.js"></script>
   <script src="multiplayer.js"></script>
-  <script src="lib/three.min.js"></script>
-  <script src="js/dicemath.js"></script>
-  <script src="js/engine.js"></script>
-  <script src="js/sound.js"></script>
   <script src="js/lab.js"></script>
   <script src="js/nav.js"></script>
 </body>

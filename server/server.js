@@ -142,7 +142,8 @@ io.on("connection", socket => {
   active.set(pid, socket);
   sendWallet(socket);
 
-  socket.on("create", ({ name, stake } = {}) => {
+  socket.on("create", data => {
+    let { name, stake } = data || {};
     stake = validStake(stake);
     if (stake === null) return socket.emit("error:msg", { message: "Pick a valid bet." });
     if (coinsOf(pid) < stake) return socket.emit("error:msg", { message: "You don't have enough coins for that bet." });
@@ -151,7 +152,8 @@ io.on("connection", socket => {
     socket.emit("room:created", { code: room.code, stake });
   });
 
-  socket.on("join", ({ name, code } = {}) => {
+  socket.on("join", data => {
+    let { name, code } = data || {};
     code = String(code || "").toUpperCase().trim();
     const room = rooms.get(code);
     if (!room || room.state !== "waiting") return socket.emit("error:msg", { message: room ? "That room is already full." : "Room not found. Check the code." });
@@ -166,7 +168,8 @@ io.on("connection", socket => {
   });
 
   // random opponent
-  socket.on("queue", ({ name, stake } = {}) => {
+  socket.on("queue", data => {
+    let { name, stake } = data || {};
     stake = validStake(stake);
     if (stake === null) return socket.emit("error:msg", { message: "Pick a valid bet." });
     if (coinsOf(pid) < stake) return socket.emit("error:msg", { message: "You don't have enough coins for that bet." });
