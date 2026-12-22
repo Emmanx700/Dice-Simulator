@@ -195,7 +195,7 @@
     } else await new Promise(res => setTimeout(res, 400));
     renderResult(r); setBanner(r); addHistory(r);
     if (r.crits.nat20) Sound.critHit(); else if (r.crits.nat1) Sound.critFail();
-    if (navigator.vibrate) navigator.vibrate(r.crits.nat20 || r.crits.nat1 ? [60, 40, 60] : 30);
+    if (navigator.vibrate && window.DicePrefs.vibrate) navigator.vibrate(r.crits.nat20 || r.crits.nat1 ? [60, 40, 60] : 30);
     rolling = false; $("labRoll").disabled = false; renderWeights();
   }
   $("labRoll").onclick = doRoll;

@@ -1,7 +1,7 @@
 "use strict";
 // Navigation between sections + light/dark theme. Loaded last so every section can listen for "viewchange".
 (function () {
-  const views = { lab: document.getElementById("labView"), games: document.getElementById("gamesView"), solo: document.getElementById("soloView"), online: document.getElementById("onlineView") };
+  const views = { lab: document.getElementById("labView"), games: document.getElementById("gamesView"), settings: document.getElementById("settingsView"), solo: document.getElementById("soloView"), online: document.getElementById("onlineView") };
   const tabs = Array.from(document.querySelectorAll(".tab[data-view]"));
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };

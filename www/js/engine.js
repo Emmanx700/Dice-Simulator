@@ -232,7 +232,7 @@
       if (spec.dropped) return 0x6b6f86;
       if (spec.weighted) return 0xe8a79e;
       if (spec.exploded) return 0xffc27a;
-      return spec.color || 0xf4f1ea;
+      return spec.color || (root.DicePrefs && root.DicePrefs.color) || 0xf4f1ea;
     }
 
     _build(specs) {
@@ -241,7 +241,7 @@
       this.fitCamera();
       const targets = this._targets(specs.length);
       specs.forEach((s, i) => {
-        const tpl = template(s.sides, this.labelColor);
+        const tpl = template(s.sides, (root.DicePrefs && root.DicePrefs.label) || this.labelColor);
         const mat = new T.MeshStandardMaterial({ color: this._tint(s), roughness: 0.38, metalness: 0.05, flatShading: true });
         const body = new T.Mesh(tpl.body, mat);
         const labels = new T.Mesh(tpl.labelGeo, tpl.labelMat);
@@ -315,7 +315,7 @@
           impacts: [{ t: seg[0], s: 1 }, { t: seg[0] + seg[1], s: 0.6 }, { t: seg[0] + seg[1] + seg[2], s: 0.35 }].map(x => ({ ...x, done: false }))
         };
         d.t0 = now + i * 35;
-        d.dur = (1250 + Math.random() * 350) / this.speed;
+        d.dur = (1250 + Math.random() * 350) / (this.speed = (root.DicePrefs && root.DicePrefs.speed) || 1);
         this._pose(d, 0);
       });
       return new Promise(resolve => {

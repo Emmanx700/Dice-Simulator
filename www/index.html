@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#1b1f3a">
   <title>Digital Dice Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,6 +19,7 @@
     <button id="tabSolo" class="tab" data-view="solo">Solo</button>
     <button id="tabGames" class="tab" data-view="games">Games</button>
     <button id="tabOnline" class="tab" data-view="online">Online 2-Player</button>
+    <button id="tabSettings" class="tab" data-view="settings">Settings</button>
     <button id="themeBtn" class="tab" aria-label="Switch light or dark theme">🌙</button>
   </nav>
 
@@ -63,6 +65,18 @@
       <p id="gameMsg" class="status" aria-live="polite"></p>
       <div id="gameActions" class="buttons center-buttons"></div>
       <ol id="gameLog" reversed></ol>
+    </section>
+  </main>
+
+  <main id="settingsView" hidden>
+    <section class="panel">
+      <h2>Make it yours</h2>
+      <label class="field">Dice Lab colour <select id="setColor"></select></label>
+      <label class="field">Background <select id="setBack"></select></label>
+      <label class="field">Dice Lab roll speed <select id="setSpeed"><option value="0.6">Slow</option><option value="1">Normal</option><option value="2">Fast</option></select></label>
+      <label class="row"><input type="checkbox" id="setVibrate"> Vibrate on roll (supported phones)</label>
+      <label class="row"><input type="checkbox" id="setBig"> Bigger text</label>
+      <button id="setFull" class="secondary">Full screen on or off</button>
     </section>
   </main>
 
@@ -200,6 +214,7 @@
   <footer>Mini Project #78 · HTML, CSS &amp; JavaScript</footer>
   <script src="config.js"></script>
   <script src="lib/socket.io.min.js"></script>
+  <script src="js/settings.js"></script>
   <script src="lib/three.min.js"></script>
   <script src="js/dicemath.js"></script>
   <script src="js/sound.js"></script>
