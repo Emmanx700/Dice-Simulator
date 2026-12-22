@@ -16,6 +16,7 @@
   <nav class="tabs">
     <button id="tabLab" class="tab" data-view="lab">Dice Lab</button>
     <button id="tabSolo" class="tab" data-view="solo">Solo</button>
+    <button id="tabGames" class="tab" data-view="games">Games</button>
     <button id="tabOnline" class="tab" data-view="online">Online 2-Player</button>
     <button id="themeBtn" class="tab" aria-label="Switch light or dark theme">🌙</button>
   </nav>
@@ -47,6 +48,21 @@
       <ol id="labHistory"></ol>
       <p id="labEmpty" class="empty">No rolls yet. Press Roll.</p>
       <button id="labClear" class="secondary">Clear history</button>
+    </section>
+  </main>
+
+  <main id="gamesView" hidden>
+    <section class="panel">
+      <label class="field">Game <select id="gamePick"></select></label>
+      <button id="gameQuick" class="secondary wide">Quick match: surprise me</button>
+      <p id="gameHelp" class="muted"></p>
+      <div id="gameFields"></div>
+      <button id="gameStart" class="secondary">New game</button>
+    </section>
+    <section class="panel center">
+      <p id="gameMsg" class="status" aria-live="polite"></p>
+      <div id="gameActions" class="buttons center-buttons"></div>
+      <ol id="gameLog" reversed></ol>
     </section>
   </main>
 
@@ -193,6 +209,7 @@
   <script src="challenge.js"></script>
   <script src="multiplayer.js"></script>
   <script src="js/lab.js"></script>
+  <script src="js/games.js"></script>
   <script src="js/nav.js"></script>
 </body>
 </html>
