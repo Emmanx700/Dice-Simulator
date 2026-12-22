@@ -124,6 +124,6 @@
   $("chChange").onclick = () => { $("chPlay").hidden = true; $("chSetup").hidden = false; g = null; };
   document.addEventListener("keydown", e => {
     const b = document.body.dataset;
-    if (e.code === "Space" && b.mode !== "online" && b.sub === "challenge" && g && !g.over && e.target.tagName !== "INPUT") { e.preventDefault(); roll(); }
+    if (e.code === "Space" && b.mode === "solo" && b.sub === "challenge" && g && !g.over && e.target.tagName !== "INPUT") { e.preventDefault(); roll(); }
   });
 })();

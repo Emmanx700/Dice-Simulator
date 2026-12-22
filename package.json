@@ -6,7 +6,8 @@
     "icons": "capacitor-assets generate --iconBackgroundColor #1b1f3a --splashBackgroundColor #1b1f3a",
     "sync": "cap sync",
     "android": "cap open android",
-    "ios": "cap open ios"
+    "ios": "cap open ios",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",

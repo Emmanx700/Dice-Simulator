@@ -109,7 +109,7 @@ rollBtn.addEventListener("click", rollDice);
 resetBtn.addEventListener("click", resetAll);
 document.addEventListener("keydown", e => {
   const b = document.body.dataset;
-  if (e.code === "Space" && b.mode !== "online" && b.sub !== "challenge" && !rollBtn.disabled && e.target.tagName !== "INPUT") {
+  if (e.code === "Space" && b.mode === "solo" && b.sub !== "challenge" && !rollBtn.disabled && e.target.tagName !== "INPUT") {
     e.preventDefault();
     rollDice();
   }

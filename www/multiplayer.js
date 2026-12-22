@@ -7,18 +7,8 @@
   let socket = null, room = null, busy = false, over = false;
   let coins = null, stake = 10;
 
-  // ----- Solo / Online tabs -----
-  function setMode(mode) {
-    document.body.dataset.mode = mode;
-    $("soloView").hidden = mode !== "solo";
-    $("onlineView").hidden = mode !== "online";
-    $("tabSolo").classList.toggle("active", mode === "solo");
-    $("tabOnline").classList.toggle("active", mode === "online");
-    if (mode === "online") connect();
-  }
-  $("tabSolo").onclick = () => setMode("solo");
-  $("tabOnline").onclick = () => setMode("online");
-  document.body.dataset.mode = "solo";
+  // the shared navigation (js/nav.js) tells us which section is showing
+  document.addEventListener("viewchange", e => { if (e.detail === "online") connect(); });
 
   function show(name) { Object.keys(views).forEach(k => views[k].hidden = k !== name); }
   function msg(t) { $("olMsg").textContent = t || ""; }
